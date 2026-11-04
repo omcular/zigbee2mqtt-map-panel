@@ -131,7 +131,8 @@ only slower.
 
 - **"Zigbee2MQTT: no answer within 10 min"** — the base topic is wrong (Configure on the integration's card shows it),
   Zigbee2MQTT is not connected to the broker Home Assistant uses, or a scan never finishes (a router hanging in table
-  paging; `networkmap_fast` has a breaker for that).
+  paging: zigbee-herdsman re-asks for the same page until Zigbee2MQTT restarts; `networkmap_fast` times the router out
+  after 30 s so the scan completes without it).
 - **"scan request failed … administrators only"** — scans are limited to administrator accounts; the map itself is
   shown to everyone the panel is visible to.
 - **"The MQTT integration is not set up"** in the dialog — add the MQTT integration first.

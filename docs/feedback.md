@@ -3,6 +3,18 @@
 Collected from the forum thread (https://community.home-assistant.io/t/1030321) and GitHub. Not a todo list: ideas
 and observations, with the context they came in.
 
+## ddaniel, forum posts 15 and 19, 2026-10-29 and 2026-11-03
+
+Runs HA Core in Docker Compose; Zigbee2MQTT and MQTT listen only on the internal Docker network, nothing exposed on the host.
+
+- **"Z2M" device links do not work for him**: the drawer loads the Zigbee2MQTT frontend into an iframe from the browser, so a
+  frontend the browser cannot reach cannot be shown, whatever URL the option holds. On HAOS the ingress path was the way
+  around that; it is gone since v2.4.0 (HACS review) and only ever worked on HAOS/Supervised. Our take: the only design that
+  serves his setup is a proxy through Home Assistant itself, i.e. the integration fetching the Z2M frontend server-side, which
+  is a security feature we do not want to own (auth, websocket pass-through, mixed content). He said himself the feature is
+  not worth his network design; leave it, but keep it in mind if a second Docker user asks.
+- Still on his earlier wish for per-device LQI sensors: the mesh sensors of v2.2.0 covered the alerting part (post 17).
+
 ## ddaniel, forum post 12, 2026-10-28
 
 Network: 26 routers, 89 end devices, three floors, 326 links; first scan "a few minutes", does not mind.
