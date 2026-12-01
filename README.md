@@ -1,14 +1,14 @@
 # Zigbee2MQTT map
 
 [![release](https://img.shields.io/github/v/release/omcular/zigbee2mqtt-map-panel?label=release)](https://github.com/omcular/zigbee2mqtt-map-panel/releases)
-[![HACS](https://img.shields.io/badge/HACS-default-41BDF5)](https://hacs.xyz)
+[![Marketplace](https://img.shields.io/badge/Marketplace-catalog-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=omcular&repository=zigbee2mqtt-map-panel&category=integration)
 [![validate](https://github.com/omcular/zigbee2mqtt-map-panel/actions/workflows/validate.yml/badge.svg)](https://github.com/omcular/zigbee2mqtt-map-panel/actions/workflows/validate.yml)
 [![tests](https://github.com/omcular/zigbee2mqtt-map-panel/actions/workflows/tests.yml/badge.svg)](https://github.com/omcular/zigbee2mqtt-map-panel/actions/workflows/tests.yml)
 [![licence](https://img.shields.io/github/license/omcular/zigbee2mqtt-map-panel)](LICENSE)
 
 A Home Assistant integration that puts your Zigbee2MQTT network map in the sidebar, as a force graph you can actually
 work with: nodes stay where you pin them, links are coloured by the weaker of their two LQI directions, and two numbers
-tell you at a glance how strong the router mesh is. Installed from HACS, set up from the UI, no YAML.
+tell you at a glance how strong the router mesh is. Installed from the Marketplace, set up from the UI, no YAML.
 
 ![screenshot](docs/screenshot.png)
 
@@ -61,14 +61,14 @@ over Home Assistant's websocket. The only thing that leaves your network is the 
 - Home Assistant 2025.1 or newer with the **MQTT integration** connected to the broker Zigbee2MQTT uses.
 - Zigbee2MQTT 2.x (tested with 2.14 on an EmberZNet coordinator). Any adapter; the map comes from
   `bridge/request/networkmap`.
-- [HACS](https://hacs.xyz).
+- The Marketplace (built into Home Assistant 2026.11 and newer) or, before that, [HACS](https://hacs.xyz).
 
 ## Install
 
-1. In HACS, search for **Zigbee2MQTT map** and **Download**. Restart Home Assistant when HACS asks.
-   This button opens the page in your own Home Assistant:
+1. Settings → **Marketplace**, search for **Zigbee2MQTT map** and **Download**. Restart Home Assistant when asked.
+   Before Home Assistant 2026.11 the same search is in HACS. This button opens the page in your own Home Assistant:
 
-   [![Open your Home Assistant instance and open the repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=omcular&repository=zigbee2mqtt-map-panel&category=integration)
+   [![Open your Home Assistant instance and open the repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=omcular&repository=zigbee2mqtt-map-panel&category=integration)
 
 2. Add the integration:
 
@@ -86,7 +86,7 @@ over Home Assistant's websocket. The only thing that leaves your network is the 
    **Core or Container:** the address of your Zigbee2MQTT instance's frontend, e.g. `http://192.168.1.10:8080`.
    A scan of a 25-router mesh takes about 75 s with Zigbee2MQTT's own sequential scan.
 
-Without HACS: copy `custom_components/zigbee2mqtt_map/` from a [release](https://github.com/omcular/zigbee2mqtt-map-panel/releases)
+Without the Marketplace: copy `custom_components/zigbee2mqtt_map/` from a [release](https://github.com/omcular/zigbee2mqtt-map-panel/releases)
 into your `config/custom_components/` and restart.
 
 The integration finds the base topic through the retained `<topic>/bridge/state` message Zigbee2MQTT publishes; only
@@ -96,9 +96,10 @@ dialog. The base topic, the sidebar title and whether the panel is for administr
 
 ## Update
 
-HACS → Zigbee2MQTT map → Update, then restart Home Assistant. Browsers pick up the new panel on their own: the module
-URL carries the file's hash. If HACS does not show the new version yet, three-dot menu → **Update information** and
-reload the page.
+A new release shows under Settings → **Updates**, next to Home Assistant's own updates, with the release notes. Install
+it there, then restart Home Assistant. Browsers pick up the new panel on their own: the module URL carries the file's
+hash. The Marketplace reads the catalog every 6 hours, so a fresh release can take that long to appear. Before Home
+Assistant 2026.11: HACS → Zigbee2MQTT map → Update.
 
 ## Faster scans (optional)
 
@@ -138,10 +139,10 @@ only slower.
 
 - Tests: `pip install pytest-homeassistant-custom-component home-assistant-frontend`, then `pytest` from the repo root.
 - `tools/dev_deploy.sh`: copies the working copy to a Home Assistant host over SSH (`HA_HOST=root@homeassistant`)
-  and restarts Core. Do not combine with a HACS download of the integration on that host, both write the same folder.
+  and restarts Core. Do not combine with a Marketplace download of the integration on that host, both write the same folder.
 - `tools/release_map.sh 2.1.0`: version bump, CHANGELOG section, tests, commit, push, wait for the workflows, GitHub
-  release with the integration zipped as the asset HACS downloads (hacs.json `zip_release`).
-- `tools/render_icon.sh`: renders `brand/icon.svg` to the PNG sizes HACS and Home Assistant use.
+  release with the integration zipped as the asset the Marketplace downloads (hacs.json `zip_release`).
+- `tools/render_icon.sh`: renders `brand/icon.svg` to the PNG sizes the Marketplace and Home Assistant use.
 
 ## Credits
 
