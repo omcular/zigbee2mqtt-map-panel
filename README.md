@@ -66,14 +66,9 @@ over Home Assistant's websocket. The only thing that leaves your network is the 
 ## Install
 
 1. In HACS, search for **Zigbee2MQTT map** and **Download**. Restart Home Assistant when HACS asks.
-
-   If HACS does not list it yet, add it as a custom repository: this button does that for you (it opens your own Home
-   Assistant through [My Home Assistant](https://my.home-assistant.io)):
+   This button opens the page in your own Home Assistant:
 
    [![Open your Home Assistant instance and open the repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=omcular&repository=zigbee2mqtt-map-panel&category=integration)
-
-   or by hand: HACS → three-dot menu (top right) → **Custom repositories** → paste
-   `https://github.com/omcular/zigbee2mqtt-map-panel`, type **Integration**, Add. Then download it as above.
 
 2. Add the integration:
 
